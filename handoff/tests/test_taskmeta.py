@@ -53,6 +53,7 @@ class TaskMetaTest(unittest.TestCase):
 
     def test_ensure_out_dir_records_and_resolves_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:
+            tmp = str(Path(tmp).resolve())
             store = Store(tmp)
             store.init_layout()
             other = Path(tmp) / "自定义成果"
