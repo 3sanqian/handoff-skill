@@ -1,0 +1,24 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# --- 构建与打包产物（CI 云端会重新构建，不入库）---
+build/
+dist/
+installer/
+*.spec
+*.zip
+
+# --- 本地运行数据与个人配置（含密钥，严禁入库）---
+.handoff/
+artifacts/
+runners.json
+
+# --- 系统 ---
+.DS_Store
+Thumbs.db
+Desktop.ini

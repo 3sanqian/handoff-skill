@@ -1,0 +1,27 @@
+{
+  "runners": {
+    "workbuddy": {
+      "type": "workbuddy",
+      "timeout": 300,
+      "name": "WorkBuddy",
+      "home": "",
+      "permission_mode": "default",
+      "model": "",
+      "max_turns": null
+    },
+    "DSH": {
+      "type": "command",
+      "timeout": 300,
+      "argv": ["C:\\path\\to\\dsh.cmd", "headless", "-"],
+      "prompt_via": "stdin"
+    },
+    "deepseek": {
+      "type": "openai",
+      "timeout": 300,
+      "base_url": "https://api.deepseek.com",
+      "model": "deepseek-chat",
+      "api_key_env": "DEEPSEEK_API_KEY"
+    }
+  },
+  "controller": "DSH"
+}
