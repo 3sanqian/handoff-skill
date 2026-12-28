@@ -28,6 +28,7 @@ from .runners import (
     RunnerError,
     _hidden_window_kwargs,
     _kill_tree,
+    _utf8_child_env,
     register_active_proc,
 )
 
@@ -173,6 +174,7 @@ class _AcpSession:
     """最小的 ACP stdio 会话：启动 CLI、按行读写 JSON-RPC、收集 stderr 尾部。"""
 
     def __init__(self, exe: str, script: str, env: dict, cwd, extra_args=None):
+        env = _utf8_child_env(env)
         try:
             self.proc = subprocess.Popen(
                 [str(exe), str(script), "--serve", "--acp", "--acp-transport", "stdio", *(extra_args or [])],

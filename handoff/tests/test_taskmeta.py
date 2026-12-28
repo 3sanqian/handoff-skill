@@ -65,7 +65,7 @@ class TaskMetaTest(unittest.TestCase):
             self.assertEqual(thread_path(store, "t1"), other / "t1-thread.md")
             # 另一个任务不受影响，仍走默认 <工作目录>/<任务名>/
             self.assertEqual(resolve_out_dir(store, "t2"), default_out_dir(store, "t2"))
-            self.assertEqual(thread_path(store, "t2"), Path(tmp) / "t2" / "t2-thread.md")
+            self.assertEqual(thread_path(store, "t2"), default_out_dir(store, "t2") / "t2-thread.md")
             # 显式给回默认位置 = 恢复默认（清掉元数据）
             d2 = ensure_out_dir(store, "t1", str(default_out_dir(store, "t1")))
             self.assertEqual(d2, default_out_dir(store, "t1"))

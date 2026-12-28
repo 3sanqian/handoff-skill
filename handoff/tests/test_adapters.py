@@ -187,7 +187,7 @@ class AdaptersTest(unittest.TestCase):
         })
         p = adapters.build_attach_prompt(self.store, "alice", cmd="handoff")
         self.assertIn("给身份「alice」的标准说明", p)
-        self.assertIn(str(self.root), p)
+        self.assertIn(str(self.store.root), p)
         self.assertIn("handoff inbox --as alice", p)
         self.assertIn("handoff claim", p)
         self.assertIn("handoff await --as alice", p)

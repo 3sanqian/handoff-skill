@@ -1391,6 +1391,7 @@ class GuiSmokeTest(unittest.TestCase):
         from handoff.gui import App
 
         with tempfile.TemporaryDirectory() as tmp:
+            tmp = str(Path(tmp).resolve())
             with redirect_stdout(io.StringIO()):
                 cli.main(["--dir", tmp, "init"])
             app = App(tk, initial_dir=tmp)
@@ -2423,6 +2424,7 @@ class GuiSmokeTest(unittest.TestCase):
                 self.widget = widget
 
         with tempfile.TemporaryDirectory() as tmp:
+            tmp = str(Path(tmp).resolve())
             with redirect_stdout(io.StringIO()):
                 cli.main(["--dir", tmp, "init"])
             with mock.patch.object(gui, "_state_path", return_value=Path(tmp) / "gui_state.json"):

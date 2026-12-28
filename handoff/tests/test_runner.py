@@ -963,7 +963,7 @@ class RunnerTest(unittest.TestCase):
         out = self.run_ok("claim", "t-folder", "--as", "echo")
         self.assertIn("产物目录", out)
         self.assertTrue((Path(self.root) / "t-folder").is_dir())
-        self.assertEqual(default_out_dir(store, "t-folder"), Path(self.root) / "t-folder")
+        self.assertEqual(default_out_dir(store, "t-folder"), store.root / "t-folder")
 
         # 默认 run：共享记录落在任务同名文件夹里，artifact 指向它
         with mock.patch("handoff.runners.execute_runner", return_value="【结论】好\n正文"):

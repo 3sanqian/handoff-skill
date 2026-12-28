@@ -1378,6 +1378,16 @@ def call_workbuddy(cfg: dict, prompt: str, cwd: Path, timeout: float, *,
 
 # ---------------- 通用命令类型 ----------------
 
+def _utf8_child_env(env: dict) -> dict:
+    """子进程统一用 UTF-8 读写。Windows 默认编码是 cp1252/cp936：子进程 print 中文会
+    UnicodeEncodeError、读 stdin 中文会 UnicodeDecodeError（英文系统尤甚，直接崩）。
+    强制 UTF-8 兜底；用户显式给的环境变量仍可覆盖。"""
+    env = dict(env)
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    env.setdefault("PYTHONUTF8", "1")
+    return env
+
+
 def call_command(cfg: dict, prompt: str, cwd: Path, timeout: float, *, idle_timeout: float = 0) -> str:
     """跑通用命令型工具。timeout 是总时长上限；idle_timeout>0 时，超过这么多秒没有任何
     stdout/stderr 输出也会判定卡死并终止（总时长与空闲超时谁先到就按谁报错）。"""
@@ -1385,7 +1395,7 @@ def call_command(cfg: dict, prompt: str, cwd: Path, timeout: float, *, idle_time
     if not isinstance(raw_argv, list) or not raw_argv:
         raise RunnerError("command 类型 runner 需要 argv 数组")
     argv = dsh_effective_argv(cfg)
-    env = os.environ.copy()
+    env = _utf8_child_env(os.environ.copy())
     for k, v in (cfg.get("env") or {}).items():
         env[str(k)] = str(v)
     via = str(cfg.get("prompt_via") or "stdin")
